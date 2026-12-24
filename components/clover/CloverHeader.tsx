@@ -36,7 +36,7 @@ export function CloverHeader() {
       {/* Nav tabs */}
       <nav className="flex items-center sm:gap-1">
         {NAV_TABS.map(({ label, href }) => {
-          const active = pathname.replace(/\/$/, '') === href || (href === '/pool' && pathname === '/')
+          const active = pathname.replace(/\/$/, '') === href
           return (
             <Link
               key={href}
