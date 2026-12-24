@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #0e0f0c;
+  --card: #ffffff;
+  --card-foreground: #0e0f0c;
+  --primary: #9fe870;
+  --primary-foreground: #163300;
+  --secondary: #f4f5f3;
+  --secondary-foreground: #0e0f0c;
+  --muted: #f4f5f3;
+  --muted-foreground: #5a5c58;
+  --accent: #e2f6d5;
+  --accent-foreground: #163300;
+  --destructive: #d03238;
+  --destructive-foreground: #ffffff;
+  --success: #054d28;
+  --success-foreground: #ffffff;
+  --warning: #ffd11a;
+  --warning-foreground: #0e0f0c;
+  --border: rgba(14,15,12,0.12);
+  --ring: #9fe870;
+  --sidebar: #fafbf9;
+  --sidebar-foreground: #0e0f0c;
+  --sidebar-border: rgba(14,15,12,0.08);
+}
+
+.dark {
+  --background: #0e0f0c;
+  --foreground: #e8ebe6;
+  --card: #1a1c18;
+  --card-foreground: #e8ebe6;
+  --primary: #9fe870;
+  --primary-foreground: #163300;
+  --secondary: #252720;
+  --secondary-foreground: #e8ebe6;
+  --muted: #252720;
+  --muted-foreground: #868685;
+  --accent: rgba(159,232,112,0.12);
+  --accent-foreground: #9fe870;
+  --destructive: #f87171;
+  --destructive-foreground: #0e0f0c;
+  --success: #4ade80;
+  --success-foreground: #0e0f0c;
+  --border: rgba(232,235,230,0.10);
+  --ring: #9fe870;
+  --sidebar: #141612;
+  --sidebar-foreground: #e8ebe6;
+  --sidebar-border: rgba(232,235,230,0.06);
+}
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+
+@layer utilities {
+  .animate-page-in { animation: page-in 0.15s ease-out both; }
+  .card-hover {
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .card-hover:hover {
+    border-color: rgba(159,232,112,0.35) !important;
+    box-shadow: 0 0 0 1px rgba(159,232,112,0.12);
+  }
+  .hover-scale { transition: transform 0.1s ease; }
+  .hover-scale:hover { transform: scale(1.02); }
+  .scrollbar-thin::-webkit-scrollbar { width: 4px; height: 4px; }
+  .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+}
