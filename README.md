@@ -1,10 +1,10 @@
-# Clover: Pooled Covered Calls on Tokenized Stocks
+# Clover: Covered Calls in One Token
 
 Web3 course project, 2026. Prototype web app with simulated data.
 
 Live demo: https://tanawic.github.io/clover-demo/
 
-One standard US equity option contract covers 100 shares, so small holders often cannot write covered calls. Clover explores how holders of tokenized stocks could pool their shares, write the call together and split the premium.
+A covered call earns income on a stock, but one US contract covers 100 shares and takes some knowledge of options. Clover explores wrapping a tokenized stock and the call sold on it into one token, the ccToken. Investors accept a set selling price in return for yield.
 
 **Status:** prototype. Prices, rates and balances are sample values. The app never connects to a real wallet and accepts no funds.
 

@@ -3,8 +3,8 @@ import { Inter } from 'next/font/google'
 import './globals.css'
 
 const inter = Inter({ subsets: ['latin'] })
-const title = 'Clover: Pooled Covered Calls (Prototype)'
-const description = 'Course-project prototype: small holders pool tokenized stocks to write covered calls together. Simulated data.'
+const title = 'Clover: Covered Calls in One Token (Prototype)'
+const description = 'Course-project prototype: a covered call on a tokenized stock, wrapped into one token that earns yield. Simulated data.'
 const image = 'https://tanawic.github.io/clover-demo/og.png'
 
 export const metadata: Metadata = {

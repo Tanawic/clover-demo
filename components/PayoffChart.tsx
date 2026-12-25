@@ -11,7 +11,7 @@ const line = (f: (s: number) => number, pts: number[]) => pts.map((s) => `${x(s)
 export function PayoffChart() {
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img"
-      aria-label="Profit at expiry. The covered call earns one dollar more than the stock up to the strike of 110, then stays flat at 11 dollars.">
+      aria-label="Profit at expiry. The ccToken earns one dollar more than the stock up to the strike of 110, then stays flat at 11 dollars.">
       {[-20, -10, 0, 10, 20, 30].map((p) => (
         <g key={p}>
           <line x1={L} x2={W - R} y1={y(p)} y2={y(p)} stroke={p === 0 ? 'rgba(255,255,255,.35)' : 'rgba(255,255,255,.07)'} />
@@ -27,7 +27,7 @@ export function PayoffChart() {
       <polyline points={line(stock, [LO, HI])} fill="none" stroke="#9aa396" strokeWidth="2" strokeDasharray="6 5" />
       <polyline points={line(covered, [LO, K, HI])} fill="none" stroke="#22c55e" strokeWidth="3" />
       <text x={x(119)} y={y(23)} textAnchor="end" fontSize="13" fill="#c8cfc4">Stock only</text>
-      <text x={x(129)} y={y(11) + 20} textAnchor="end" fontSize="13" fontWeight="700" fill="#4ade80">Covered call</text>
+      <text x={x(129)} y={y(11) + 20} textAnchor="end" fontSize="13" fontWeight="700" fill="#4ade80">ccToken</text>
     </svg>
   )
 }

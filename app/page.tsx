@@ -19,16 +19,16 @@ function Heading({ children }: { children: React.ReactNode }) {
 }
 
 const STEPS = [
-  ['Deposit', 'Each holder adds a small amount of USDC. The pool tracks everyone’s share with a ccToken.'],
-  ['Write', 'The pool holds the tokenized stock and writes one weekly call about 10% above the price.'],
-  ['Share', 'The option premium is split by pool share. At expiry the call settles and the cycle restarts.'],
+  ['Wrap', 'A vault holds the tokenized stock and sells one weekly call about 10% above the price.'],
+  ['Sell', 'Investors buy ccTokens, each a share of the vault. The call strike is their selling price.'],
+  ['Earn', 'The option premium goes into the vault as yield. At expiry the call settles and the cycle restarts.'],
 ]
 
 const RISKS = [
   ['Capped upside', 'Above the strike, the option buyer takes the extra gain.'],
   ['Falling prices', 'The premium is small. A sharp drop in the stock still loses money.'],
   ['Price feeds', 'A wrong price means a wrong settlement, so the design checks two sources.'],
-  ['Regulation', 'A shared pool of tokenized stock may count as a regulated investment product.'],
+  ['Regulation', 'A token backed by stock and options may count as a regulated investment product.'],
 ]
 
 export default function Landing() {
@@ -50,10 +50,10 @@ export default function Landing() {
             Course prototype · simulated data
           </p>
           <h1 className="text-5xl sm:text-7xl font-black leading-[1.03] mb-6" style={{ color: '#f0f4ef', letterSpacing: '-0.04em' }}>
-            Covered calls,<br /><span style={{ color: '#22c55e' }}>pooled together.</span>
+            Covered calls,<br /><span style={{ color: '#22c55e' }}>in one token.</span>
           </h1>
           <p className="mx-auto max-w-xl text-base sm:text-lg leading-relaxed mb-9" style={{ color: MUTED }}>
-            One US stock option contract covers 100 shares. Clover lets small holders of tokenized stocks combine their shares, write the call together and split the premium.
+            Clover wraps a tokenized stock and a covered call into a ccToken. Investors accept a set selling price and earn yield, without managing options.
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <DemoButton />
@@ -65,7 +65,7 @@ export default function Landing() {
       <section className="px-5 py-20" style={{ background: '#0f120d' }}>
         <Heading>What a ccToken holds</Heading>
         <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4 text-center">
-          <div className="rounded-2xl px-8 py-6" style={greenCard}><p className="text-sm mb-1" style={{ color: '#86efac' }}>Pool share</p><p className="text-3xl font-black" style={{ color: '#4ade80' }}>ccTSLA</p></div>
+          <div className="rounded-2xl px-8 py-6" style={greenCard}><p className="text-sm mb-1" style={{ color: '#86efac' }}>Vault share</p><p className="text-3xl font-black" style={{ color: '#4ade80' }}>ccTSLA</p></div>
           <span className="text-3xl" style={{ color: MUTED }}>=</span>
           <div className="rounded-2xl px-8 py-6" style={card}><p className="text-sm mb-1" style={{ color: MUTED }}>Tokenized stock</p><p className="text-3xl font-black">xTSLA</p></div>
           <span className="text-3xl" style={{ color: MUTED }}>−</span>
@@ -96,7 +96,7 @@ export default function Landing() {
           <div>
             <p className="text-sm mb-4" style={{ color: MUTED }}>Example: stock at $100, strike $110, premium $1 (sample value).</p>
             <table className="w-full text-sm">
-              <thead><tr style={{ color: MUTED }}><th className="text-left font-semibold py-2">Price at expiry</th><th className="text-right font-semibold">Stock</th><th className="text-right font-semibold">Covered call</th></tr></thead>
+              <thead><tr style={{ color: MUTED }}><th className="text-left font-semibold py-2">Price at expiry</th><th className="text-right font-semibold">Stock</th><th className="text-right font-semibold">ccToken</th></tr></thead>
               <tbody className="font-bold">
                 {[['$90', '−$10', '−$9'], ['$100', '$0', '+$1'], ['$110', '+$10', '+$11'], ['$125', '+$25', '+$11']].map((r) => (
                   <tr key={r[0]} style={{ borderTop: '1px solid rgba(255,255,255,.1)' }}><td className="py-3 font-normal">{r[0]}</td><td className="text-right">{r[1]}</td><td className="text-right" style={{ color: '#4ade80' }}>{r[2]}</td></tr>
